@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Combo Beat Clash</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hud-top">
+        <div class="title-block">
+          <h1>Combo Beat Clash</h1>
+          <p>Rhythm + Versus Inputs: hit fighting combos on the beat.</p>
+        </div>
+        <div class="controls-block">
+          <button id="startBtn">Start Match</button>
+          <button id="restartBtn" disabled>Restart</button>
+          <button id="soundToggleBtn" class="small-btn">Sound: ON</button>
+          <label class="fighter-select" for="characterSelect">
+            Fighter
+            <select id="characterSelect">
+              <option value="ryu">Ryu</option>
+              <option value="guile">Guile</option>
+              <option value="cammy">Cammy</option>
+              <option value="chunli">Chun-Li</option>
+            </select>
+          </label>
+          <label class="mode-toggle" for="beginnerMode">
+            <input type="checkbox" id="beginnerMode" />
+            Beginner Mode
+          </label>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat"><span>Score</span><strong id="score">0</strong></div>
+        <div class="stat"><span>Combo</span><strong id="combo">0</strong></div>
+        <div class="stat"><span>Accuracy</span><strong id="accuracy">100%</strong></div>
+        <div class="stat"><span>Time</span><strong id="timeLeft">60.0s</strong></div>
+      </section>
+
+      <section class="health-wrap">
+        <div class="health-col">
+          <label>Player HP</label>
+          <div class="health-bar"><div id="playerHpBar" class="bar-fill player"></div></div>
+        </div>
+        <div class="health-col">
+          <label>Opponent HP</label>
+          <div class="health-bar"><div id="enemyHpBar" class="bar-fill enemy"></div></div>
+        </div>
+      </section>
+
+      <section class="options-panel">
+        <h2>Options</h2>
+        <div class="options-grid">
+          <article class="option-card">
+            <h3>Keyboard Binds</h3>
+            <div id="keyboardBindings" class="bind-list"></div>
+            <button id="resetKeyboardBtn" class="small-btn">Reset Keyboard</button>
+            <p class="hint">Click "Rebind", then press a key.</p>
+          </article>
+
+          <article class="option-card">
+            <h3>Gamepad Binds</h3>
+            <p id="gamepadStatus" class="hint">No gamepad detected</p>
+            <div id="gamepadBindings" class="bind-list"></div>
+            <button id="resetGamepadBtn" class="small-btn">Reset Gamepad</button>
+            <p class="hint">Default: D-pad for directions, A/B for P/K.</p>
+          </article>
+
+          <article class="option-card full-width">
+            <h3>Custom Combos File</h3>
+            <div class="combo-form-grid">
+              <label>Character
+                <select id="customComboCharacter">
+                  <option value="ryu">Ryu</option>
+                  <option value="guile">Guile</option>
+                  <option value="cammy">Cammy</option>
+                  <option value="chunli">Chun-Li</option>
+                </select>
+              </label>
+              <label>Technique Name
+                <input id="customComboName" type="text" placeholder="My Special" />
+              </label>
+              <label>Damage
+                <input id="customComboDamage" type="number" min="1" max="40" value="12" />
+              </label>
+              <label>Sequence
+                <input id="customComboSteps" type="text" placeholder="DOWN,RIGHT,P or HOLD(DOWN,500),UP,K" />
+              </label>
+            </div>
+            <div class="combo-actions">
+              <button id="addCustomComboBtn" class="small-btn">Add Combo</button>
+              <button id="clearCustomCombosBtn" class="small-btn danger">Clear Fighter Custom</button>
+              <input id="comboFileInput" type="file" accept="application/json" />
+              <button id="importComboFileBtn" class="small-btn">Import File</button>
+              <button id="exportCombosBtn" class="small-btn">Export File</button>
+            </div>
+            <p id="customComboStatus" class="hint">No custom combo loaded.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="arena">
+        <canvas id="gameCanvas" width="1100" height="460"></canvas>
+        <div id="overlay" class="overlay show">
+          <h2>Ready?</h2>
+          <p>Controls are customizable below (keyboard + gamepad).</p>
+          <p>Examples: <strong>Down → Right → P</strong>, <strong>Hold Down → Up → K</strong></p>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <p id="callout">Press Start Match</p>
+        <p id="fighterInfo">Fighter: Ryu</p>
+        <p id="nextTechnique">Next: -</p>
+        <p>Hit windows: Perfect ±70ms, Good ±130ms, Miss ±170ms</p>
+      </footer>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
